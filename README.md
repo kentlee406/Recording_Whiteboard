@@ -60,7 +60,7 @@ Windows 內建的 Xbox Game Bar 錄影功能無法同時疊加白板標注。
 2. 雙擊執行，Windows 若彈出 SmartScreen 警告，點選「其他資訊」→「仍要執行」
 3. 若出現「允許此應用程式存取您的麥克風？」提示，請選擇**允許**
 
-**（建議）加入 ffmpeg 以支援 MP4 輸出：**
+**（建議）加入 ffmpeg 以支援 MP4 輸出，不然會沒有聲音：**
 
 選擇以下任一方式取得 `ffmpeg.exe`：
 
@@ -111,9 +111,6 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 # 輸出：bin\Release\net10.0-windows\win-x64\publish\Recording_Whiteboard.exe
 ```
 
-## 錄影（作品展示）
-
-- [作品展示錄影](https://drive.google.com/file/d/15Lom7NILnBQbBKoNpOBUx8JNNu89hZIY/view?usp=sharing)
 
 ### 操作流程
 
