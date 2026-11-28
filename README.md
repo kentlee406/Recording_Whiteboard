@@ -10,11 +10,13 @@
 
 [![GitHub Release](https://img.shields.io/github/v/release/kentlee406/Recording_Whiteboard?label=最新版本&color=blue)](https://github.com/kentlee406/Recording_Whiteboard/releases/latest)
 
-| 平台 | 下載 | 說明 |
+| 檔案 | 下載 | 說明 |
 |------|------|------|
-| Windows x64 | [**Recording_Whiteboard.exe**](https://github.com/kentlee406/Recording_Whiteboard/releases/latest/download/Recording_Whiteboard.exe) | 自包含 EXE，無需安裝 .NET，約 111 MB |
+| **Recording_Whiteboard.exe** | [下載（約 111 MB）](https://github.com/kentlee406/Recording_Whiteboard/releases/latest/download/Recording_Whiteboard.exe) | 主程式，自包含 .NET，Windows x64 |
+| **ffmpeg.exe** | [官方下載 →](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip)　或　`winget install Gyan.FFmpeg` | 錄影後轉為 MP4 所需（需手動放置） |
 
-> 💡 **不需要安裝任何額外元件**，下載後直接雙擊執行即可。  
+> 💡 **主程式無需安裝**，下載後直接雙擊執行。  
+> 若要將錄影自動轉成 **MP4**，需額外放置 `ffmpeg.exe`，請見下方安裝說明。  
 > Windows SmartScreen 若出現「不明發行者」警告，請點選「**其他資訊**」→「**仍要執行**」。
 
 ---
@@ -55,9 +57,32 @@ Windows 內建的 Xbox Game Bar 錄影功能無法同時疊加白板標注。
 
 **方法一（推薦）：直接使用自包含 EXE**
 
-1. 從上方表格下載 `Recording_Whiteboard.exe`（內含 .NET Runtime，約 111 MB）
+1. 從上方表格下載 `Recording_Whiteboard.exe`，存放至任意資料夾（例如 `C:\Tools\Whiteboard\`）
 2. 雙擊執行，Windows 若彈出 SmartScreen 警告，點選「其他資訊」→「仍要執行」
 3. 若出現「允許此應用程式存取您的麥克風？」提示，請選擇**允許**
+
+**（建議）加入 ffmpeg 以支援 MP4 輸出：**
+
+選擇以下任一方式取得 `ffmpeg.exe`：
+
+- **方式 A — winget（最簡單）：**
+  ```
+  winget install Gyan.FFmpeg
+  ```
+  安裝後程式會自動在系統 PATH 找到 ffmpeg，無需額外設定。
+
+- **方式 B — 手動下載：**
+  1. 前往 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) 下載 `ffmpeg-release-essentials.zip`
+  2. 解壓縮，將 `bin\ffmpeg.exe` 複製到與 `Recording_Whiteboard.exe` **相同的資料夾**
+
+  放置後資料夾結構如下：
+  ```
+  C:\Tools\Whiteboard\
+  ├── Recording_Whiteboard.exe
+  └── ffmpeg.exe
+  ```
+
+> ⚠️ 未放置 ffmpeg.exe 時，錄影仍可正常執行，但輸出格式為 **AVI**（較大），不會自動轉為 MP4。
 
 **方法二：自行從原始碼建置**
 
@@ -113,8 +138,6 @@ dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=
 2. 開啟 Windows **設定 → 系統 → 音效 → 輸入**，確認預設輸入裝置為您要使用的麥克風
 3. 若彈出「允許此應用程式存取您的麥克風」提示，請點選**允許**
 4. 若麥克風無法錄製，程式會以彈窗提示錯誤原因，錄影仍會繼續（僅系統音訊）
-
-> ⚠️ **若出現「錄影錯誤：BadDeviceId calling waveInOpen」彈窗**，表示 Windows 隱私設定封鎖了麥克風存取，請參閱下方「常見問題」。
 
 ---
 
