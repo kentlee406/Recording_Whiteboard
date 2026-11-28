@@ -70,11 +70,28 @@ Windows 內建的 Xbox Game Bar 錄影功能無法同時疊加白板標注。
   ```
   安裝後程式會自動在系統 PATH 找到 ffmpeg，無需額外設定。
 
-- **方式 B — 手動下載：**
-  1. 前往 [gyan.dev](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) 下載 `ffmpeg-release-essentials.zip`
-  2. 解壓縮，將 `bin\ffmpeg.exe` 複製到與 `Recording_Whiteboard.exe` **相同的資料夾**
+- **方式 B — 手動下載（64 位元，推薦）：**
 
-  放置後資料夾結構如下：
+  | 來源 | 連結 | 備註 |
+  |------|------|------|
+  | gyan.dev | [ffmpeg-release-essentials.zip](https://www.gyan.dev/ffmpeg/builds/ffmpeg-release-essentials.zip) | 官方推薦，約 80 MB |
+  | BtbN GitHub | [ffmpeg-master-latest-win64-gpl.zip](https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-win64-gpl.zip) | 每日最新建置，約 120 MB |
+
+  下載後解壓縮，將 `bin\ffmpeg.exe` 複製到與 `Recording_Whiteboard.exe` **相同的資料夾**。
+
+- **方式 C — 手動下載（32 位元）：**
+
+  > ⚠️ 本程式（`Recording_Whiteboard.exe`）為 **Windows x64**，建議優先使用 64 位元 ffmpeg。  
+  > 若系統限制必須使用 32 位元，可從以下來源取得：
+
+  | 來源 | 連結 | 備註 |
+  |------|------|------|
+  | gyan.dev | [ffmpeg-release-essentials.zip（32 位元）](https://www.gyan.dev/ffmpeg/builds/packages/) | 前往頁面選擇 `win32` 版本 |
+  | BtbN GitHub | [ffmpeg-master-latest-win32-gpl.zip](https://github.com/BtbN/FFmpeg-Builds/releases/latest/download/ffmpeg-master-latest-win32-gpl.zip) | 每日最新建置 |
+
+  同樣解壓縮後，將 `bin\ffmpeg.exe` 複製到與 `Recording_Whiteboard.exe` 相同的資料夾。
+
+放置後資料夾結構如下：
   ```
   C:\Tools\Whiteboard\
   ├── Recording_Whiteboard.exe
