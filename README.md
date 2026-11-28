@@ -6,6 +6,19 @@
 
 ---
 
+## ⬇️ 立即下載執行檔
+
+[![GitHub Release](https://img.shields.io/github/v/release/kentlee406/Recording_Whiteboard?label=最新版本&color=blue)](https://github.com/kentlee406/Recording_Whiteboard/releases/latest)
+
+| 平台 | 下載 | 說明 |
+|------|------|------|
+| Windows x64 | [**Recording_Whiteboard.exe**](https://github.com/kentlee406/Recording_Whiteboard/releases/latest/download/Recording_Whiteboard.exe) | 自包含 EXE，無需安裝 .NET，約 111 MB |
+
+> 💡 **不需要安裝任何額外元件**，下載後直接雙擊執行即可。  
+> Windows SmartScreen 若出現「不明發行者」警告，請點選「**其他資訊**」→「**仍要執行**」。
+
+---
+
 ## 解決什麼問題
 
 Windows 內建的 Xbox Game Bar 錄影功能無法同時疊加白板標注。
@@ -41,9 +54,22 @@ Windows 內建的 Xbox Game Bar 錄影功能無法同時疊加白板標注。
 
 ### 安裝
 
-1. 安裝 [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0)（或使用自包含 EXE，無需安裝）
-2. 下載執行檔：[Recording_Whiteboard.exe](https://drive.google.com/file/d/1V1ZjYPQDYa-LqQoSZyeJTUWsJJYPoV4c/view?usp=drive_link)後，直接執行 `Recording_Whiteboard.exe`
-3. Windows 可能跳出「允許此應用程式存取您的麥克風？」提示，請選擇**允許**
+**方法一（推薦）：直接使用自包含 EXE**
+
+1. 從上方表格下載 `Recording_Whiteboard.exe`（內含 .NET Runtime，約 111 MB）
+2. 雙擊執行，Windows 若彈出 SmartScreen 警告，點選「其他資訊」→「仍要執行」
+3. 若出現「允許此應用程式存取您的麥克風？」提示，請選擇**允許**
+
+**方法二：自行從原始碼建置**
+
+```
+# 需要 .NET 10 SDK
+git clone https://github.com/kentlee406/Recording_Whiteboard.git
+cd Recording_Whiteboard
+git lfs pull          # 下載 ffmpeg.exe（需 Git LFS）
+dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+# 輸出：bin\Release\net10.0-windows\win-x64\publish\Recording_Whiteboard.exe
+```
 
 ## 錄影（作品展示）
 
