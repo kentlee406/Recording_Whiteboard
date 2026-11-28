@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyTitle>銀幕錄影白板工具</AssemblyTitle>
+    <AssemblyDescription>Screen Recording Whiteboard Tool</AssemblyDescription>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include=".git\hooks\pre-commit" />
+    <None Include=".git\hooks\update_readme.ps1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+    <PackageReference Include="SharpAVI" Version="2.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Tools\ffmpeg\ffmpeg.exe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </Content>
+  </ItemGroup>
+</Project>

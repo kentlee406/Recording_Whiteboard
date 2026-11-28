@@ -1,0 +1,36 @@
+# Secrets & environment
+.env
+*.env
+*.pem
+*.key
+*.pfx
+*.p12
+secrets.json
+appsettings.Local.json
+
+# Project files
+prompt.md
+
+# Build outputs
+bin/
+obj/
+*.user
+
+# Visual Studio
+.vs/
+*.suo
+*.cache
+
+# Local settings
+launchSettings.json
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Test recordings
+*.avi
+*.mp4
+*.mkv
+*.exe
